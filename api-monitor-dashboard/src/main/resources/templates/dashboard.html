@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Monitor Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        if (typeof Chart === "undefined") {
+            var fallbackScript = document.createElement("script");
+            fallbackScript.src = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js";
+            document.head.appendChild(fallbackScript);
+        }
+    </script>
+</head>
+<body>
+<header class="topbar">
+    <h1>API Monitor</h1>
+    <div class="topbar-controls">
+        <label for="window-select">Window:</label>
+        <select id="window-select">
+            <option value="1">Last hour</option>
+            <option value="6">Last 6 hours</option>
+            <option value="24">Last 24 hours</option>
+        </select>
+        <span class="refresh-indicator" id="refresh-indicator">●  live</span>
+    </div>
+</header>
+
+<main>
+    <section class="cards">
+        <div class="card">
+            <div class="card-label">Total Requests</div>
+            <div class="card-value" id="card-total-requests">--</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Average Latency</div>
+            <div class="card-value" id="card-avg-latency">--</div>
+        </div>
+        <div class="card">
+            <div class="card-label">P95 Latency</div>
+            <div class="card-value" id="card-p95-latency">--</div>
+        </div>
+        <div class="card" id="card-error-rate-wrapper">
+            <div class="card-label">Error Rate</div>
+            <div class="card-value" id="card-error-rate">--</div>
+        </div>
+    </section>
+
+    <section class="charts">
+        <div class="chart-panel">
+            <h2>Request Volume Over Time</h2>
+            <div class="chart-canvas-wrapper"><canvas id="chart-volume"></canvas></div>
+        </div>
+        <div class="chart-panel">
+            <h2>Latency Trend</h2>
+            <div class="chart-canvas-wrapper"><canvas id="chart-latency"></canvas></div>
+        </div>
+        <div class="chart-panel">
+            <h2>Error Rate Trend</h2>
+            <div class="chart-canvas-wrapper"><canvas id="chart-error-rate"></canvas></div>
+        </div>
+    </section>
+
+    <section class="tables">
+        <div class="table-panel">
+            <h2>Top Slow Endpoints</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Endpoint</th>
+                    <th>Method</th>
+                    <th>Requests</th>
+                    <th>Avg (ms)</th>
+                    <th>P95 (ms)</th>
+                    <th>P99 (ms)</th>
+                </tr>
+                </thead>
+                <tbody id="table-slow-endpoints">
+                <tr><td colspan="6" class="empty-state">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-panel">
+            <h2>Recent Alerts</h2>
+            <table>
+                <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Endpoint</th>
+                    <th>Type</th>
+                    <th>Message</th>
+                    <th>Triggered</th>
+                </tr>
+                </thead>
+                <tbody id="table-alerts">
+                <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "properties": [
+    {
+      "name": "monitor.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Master switch for API Monitor. When false (the default), no monitoring beans are created at all -- not merely disabled, absent.",
+      "defaultValue": false
+    },
+    {
+      "name": "monitor.include-patterns",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Ant-style path patterns to monitor. Defaults to all paths."
+    },
+    {
+      "name": "monitor.exclude-patterns",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Ant-style path patterns to exclude from monitoring, even if they match an include pattern. Defaults to the dashboard's own endpoints, actuator, and static assets."
+    },
+    {
+      "name": "monitor.collector.queue-capacity",
+      "type": "java.lang.Integer",
+      "description": "Maximum number of in-flight metrics buffered before new ones are dropped under backpressure.",
+      "defaultValue": 10000
+    },
+    {
+      "name": "monitor.collector.batch-size",
+      "type": "java.lang.Integer",
+      "description": "Number of metrics to accumulate before flushing a batch to storage.",
+      "defaultValue": 100
+    },
+    {
+      "name": "monitor.collector.flush-interval-millis",
+      "type": "java.lang.Long",
+      "description": "Maximum time, in milliseconds, between flushes even if batch-size hasn't been reached.",
+      "defaultValue": 5000
+    },
+    {
+      "name": "monitor.thresholds.latency-warning-ms",
+      "type": "java.lang.Long",
+      "description": "P95 latency, in milliseconds, above which a WARNING alert is raised for an endpoint.",
+      "defaultValue": 500
+    },
+    {
+      "name": "monitor.thresholds.latency-critical-ms",
+      "type": "java.lang.Long",
+      "description": "P95 latency, in milliseconds, above which a CRITICAL alert is raised for an endpoint.",
+      "defaultValue": 2000
+    },
+    {
+      "name": "monitor.thresholds.error-rate-warning",
+      "type": "java.lang.Double",
+      "description": "Error rate (0.0-1.0) above which a WARNING alert is raised for an endpoint.",
+      "defaultValue": 0.05
+    },
+    {
+      "name": "monitor.thresholds.error-rate-critical",
+      "type": "java.lang.Double",
+      "description": "Error rate (0.0-1.0) above which a CRITICAL alert is raised for an endpoint.",
+      "defaultValue": 0.20
+    }
+  ]
+}

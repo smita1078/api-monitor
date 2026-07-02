@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.apimonitor</groupId>
+        <artifactId>api-monitor-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>demo-user-service</artifactId>
+    <packaging>jar</packaging>
+    <name>API Monitor :: Demo User Service</name>
+    <description>
+        A sample Spring Boot application with no awareness of api-monitor at
+        the code level. It depends on api-monitor-starter and sets
+        monitor.enabled=true; that is the entire integration. Its endpoints
+        (including a deliberately slow one and a deliberately erroring one)
+        exist purely to generate realistic traffic for the dashboard demo.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.apimonitor</groupId>
+            <artifactId>api-monitor-starter</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
